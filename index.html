@@ -513,6 +513,21 @@ h2.t em{font-style:normal;color:var(--clinic)}
 .dv-side{gap:12px}.dv-box{padding:13px 18px;gap:7px}.dv-box p{font-size:20px}
 .dv-fl span{font-size:16px;padding:3px 9px}.dv-col{font-size:18px;line-height:1.35}
 .ctl{gap:8px;margin-top:12px}.ct{padding:8px 14px}
+/* demostración: el video ocupa casi todo el lienzo */
+#s-video .kick,#s-video h2.t{display:none}
+#deck:has(#s-video.active) .brand,#deck:has(#s-video.active) #nav,#deck:has(#s-video.active) #num{opacity:0;pointer-events:none}
+#s-video .stage{left:10px;right:10px;top:10px;bottom:10px}
+#s-video .tour.clips{grid-template-columns:48px 1480px;gap:12px;justify-content:center;align-items:center}
+#s-video .tl{gap:10px;align-items:center}
+#s-video .tl button{display:block;padding:6px;border-radius:50%}
+#s-video .tl button>div{display:none}
+#s-video .tl button .n{width:36px;height:36px;font-size:20px}
+#s-video .frame{align-self:center}
+#s-video .frame .chrome{height:36px;padding:0 16px}
+#s-video .frame .chrome i{display:none}
+#s-video #clip-tit{font:700 20px var(--display);color:var(--ink);white-space:nowrap}
+#s-video #clip-tit em{font-style:normal;font-weight:500;color:var(--muted)}
+#s-video #clip-cap{margin-left:auto;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -853,7 +868,7 @@ h2.t em{font-style:normal;color:var(--clinic)}
   <div class="stage">
     <div class="tour clips">
       <div class="tl" id="ctl"></div>
-      <div class="frame"><div class="chrome"><i></i><i></i><i></i><span id="clip-cap">Consulta de un paciente ficticio</span></div>
+      <div class="frame"><div class="chrome"><i></i><i></i><i></i><b id="clip-tit"></b><span id="clip-cap">Consulta de un paciente ficticio</span></div>
         <div class="view" id="clips">
           <video src="video/clips/1-signos.mp4" data-x="6" muted loop playsinline preload="metadata"></video>
           <video src="video/clips/2-escucha.mp4" data-x="10" muted loop playsinline preload="metadata"></video>
@@ -1051,7 +1066,7 @@ addEventListener('keydown',e=>{const k=e.key;
   else if(k==='m'||k==='M')menu.style.display='flex';
   else if(k==='p'||k==='P')openPresenter();
   else if(k==='k'||k==='K'){const v=document.querySelector('#clips video.show');if(slides[cur].id==='s-video'&&v)v.paused?v.play():v.pause()}});
-deck.addEventListener('click',e=>{if(e.target.closest('button,a,video,img,.nd,.pst,.dc,#nav'))return;const r=deck.getBoundingClientRect();(e.clientX-r.left)>r.width*.25?next():prev()});
+deck.addEventListener('click',e=>{if(e.target.closest('button,a,img,.nd,.pst,.dc,#nav'))return;const r=deck.getBoundingClientRect();(e.clientX-r.left)>r.width*.25?next():prev()});
 const ml=document.getElementById('menu-list');
 slides.forEach((s,i)=>{const li=document.createElement('li');li.textContent=s.dataset.title;li.onclick=()=>{menu.style.display='none';go(i,0)};ml.appendChild(li)});
 menu.addEventListener('click',e=>{if(e.target.id==='menu')menu.style.display='none'});
@@ -1143,8 +1158,8 @@ el('rect',{x:270,y:10,width:900,height:490,rx:20,fill:'rgba(255,255,255,.55)',st
 txt('SERVIDOR DE LA CLÍNICA',{x:292,y:42,'font-size':17,'font-weight':700,fill:'var(--clinic)','letter-spacing':'.12em','font-family':'Menlo, monospace'},asv);
 txt('FUERA DEL SERVIDOR',{x:1291,y:136,'font-size':16,'font-weight':700,fill:'var(--cloud)','text-anchor':'middle','letter-spacing':'.1em','font-family':'Menlo, monospace'},asv);
 const EP={};for(const k in E)EP[k]=el('polyline',{points:E[k].map(p=>p.join(',')).join(' '),class:'ed'+(k==='api-prov'?' out':k==='cat-pg'?' cat':'')},asv);
-txt('solo texto sin nombres',{x:1003,y:215,'font-size':18,'font-weight':700,fill:'var(--cloud)','text-anchor':'middle'},asv);
-txt('cifrado',{x:266,y:264,'font-size':16,fill:'var(--clinic)','text-anchor':'middle','font-style':'italic'},asv);
+txt('solo texto sin nombres',{x:1003,y:202,'font-size':18,'font-weight':700,fill:'var(--cloud)','text-anchor':'middle'},asv);
+txt('cifrado',{x:265,y:286,'font-size':17,'font-weight':600,fill:'var(--clinic)','text-anchor':'middle','font-style':'italic',stroke:'#fbfaf7','stroke-width':6,'paint-order':'stroke','stroke-linejoin':'round'},asv);
 const NG={};
 for(const k in N){const n=N[k],s=STY[n.k];const g=el('g',{class:'nd'},asv);
   el('rect',{x:n.x,y:n.y,width:n.w,height:n.h,rx:14,fill:s[0],stroke:s[1],'stroke-width':2},g);
@@ -1153,15 +1168,16 @@ for(const k in N){const n=N[k],s=STY[n.k];const g=el('g',{class:'nd'},asv);
   lines.forEach(([x,b])=>{y+=b===1?22:b===2?21:21;txt(x,b===2?{x:n.x+n.w/2,y:y-1,'text-anchor':'middle','font-size':14,'font-weight':600,fill:s[3]}:{x:n.x+n.w/2,y:y-3,'text-anchor':'middle','font-size':b?19:16,'font-weight':b?700:400,fill:b?s[2]:s[3]},g)});
   g.addEventListener('click',e=>{e.stopPropagation();clearHl();g.classList.add('hl');narr('i',`<b>${n.t.join(' ')}.</b> ${n.d}`)});NG[k]=g}
 const pk=el('circle',{r:12,fill:'var(--signal)',stroke:'#fff','stroke-width':3,opacity:0},asv);
-const pkl=el('text',{'font-size':16,'font-weight':700,fill:'#8a5a0c','text-anchor':'middle',opacity:0},asv);
+const pkb=el('rect',{height:30,rx:15,fill:'#8a5a0c',stroke:'#fff','stroke-width':2,opacity:0},asv);const pkl=el('text',{'font-size':19,'font-weight':700,fill:'#fff','text-anchor':'middle',opacity:0},asv);
 function narr(n,t){document.getElementById('narr-n').textContent=n;document.getElementById('narr-t').innerHTML=t}
 function clearHl(){Object.values(NG).forEach(g=>g.classList.remove('hl'));Object.values(EP).forEach(p=>p.classList.remove('hl'))}
 let anim=null;
 function fly(edge,rev,label){let pts=E[edge].slice();if(rev)pts=pts.reverse();const seg=[];let L=0;
   for(let i=1;i<pts.length;i++){const d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);seg.push(d);L+=d}
-  const s0=performance.now(),D=Math.max(700,L*2.2);if(anim)cancelAnimationFrame(anim);pk.setAttribute('opacity',1);pkl.setAttribute('opacity',1);pkl.textContent=label||'';
-  const f=t=>{let p=Math.min(1,(t-s0)/D);p=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;let d=p*L,i=0;while(i<seg.length-1&&d>seg[i]){d-=seg[i];i++}
-    const a=pts[i],b=pts[i+1],r=seg[i]?d/seg[i]:0,x=a[0]+(b[0]-a[0])*r,y=a[1]+(b[1]-a[1])*r;pk.setAttribute('cx',x);pk.setAttribute('cy',y);pkl.setAttribute('x',x);pkl.setAttribute('y',y-20);if(p<1)anim=requestAnimationFrame(f)};
+  const s0=performance.now(),D=Math.max(700,L*2.2);if(anim)cancelAnimationFrame(anim);pkl.setAttribute('opacity',1);pkl.textContent=label||'';const bw=pkl.getComputedTextLength()+26;pkb.setAttribute('width',bw);pkb.setAttribute('opacity',1);
+  const hz=(a,b)=>a[1]===b[1],m=pts.length,lo=Math.min(hz(pts[0],pts[1])?bw/2+4:19,L/2),hi=Math.max(L-(hz(pts[m-2],pts[m-1])?bw/2+4:19),L/2);
+  const f=t=>{let p=Math.min(1,(t-s0)/D);p=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;let d=lo+p*(hi-lo),i=0;while(i<seg.length-1&&d>seg[i]){d-=seg[i];i++}
+    const a=pts[i],b=pts[i+1],r=seg[i]?d/seg[i]:0,x=a[0]+(b[0]-a[0])*r,y=a[1]+(b[1]-a[1])*r;pkl.setAttribute('x',x);pkl.setAttribute('y',y+7);pkb.setAttribute('x',x-bw/2);pkb.setAttribute('y',y-15);if(p<1)anim=requestAnimationFrame(f)};
   anim=requestAnimationFrame(f)}
 const SC={consulta:[
   ['nav-proxy',0,'audio','nav','El médico pulsa <b>«Escuchar consulta»</b>: el audio viaja <b>cifrado</b> hasta el servidor.'],
@@ -1183,7 +1199,7 @@ let sc='consulta';const archSlide=document.getElementById('s-arq');
 function setSc(name){sc=name;archSlide.dataset.steps=SC[name].length;document.querySelectorAll('[data-sc]').forEach(b=>b.classList.toggle('on',b.dataset.sc===name));window.__deck.setStep(name==='sale'?1:0)}
 document.querySelectorAll('[data-sc]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();setSc(b.dataset.sc)}));
 H['s-arq']={enter(){sc='consulta';archSlide.dataset.steps=SC.consulta.length;document.querySelectorAll('[data-sc]').forEach(b=>b.classList.toggle('on',b.dataset.sc==='consulta'))},
- step(n){clearHl();if(n===0){pk.setAttribute('opacity',0);pkl.setAttribute('opacity',0);narr('·','Pulse <b>→</b> para seguir el recorrido, o haga clic en cualquier componente.');return}
+ step(n){clearHl();if(n===0){pk.setAttribute('opacity',0);pkl.setAttribute('opacity',0);pkb.setAttribute('opacity',0);narr('·','Pulse <b>→</b> para seguir el recorrido, o haga clic en cualquier componente.');return}
   const [e,rev,label,node,t]=SC[sc][n-1];EP[e].classList.add('hl');NG[node].classList.add('hl');fly(e,rev,label);narr(n,t)},
  leave(){if(anim)cancelAnimationFrame(anim)}};
 
@@ -1239,7 +1255,7 @@ const CL=[["Signos dictados", "enfermería los dice; el sistema los propone"], [
 const ctl=document.getElementById('ctl'),clips=[...document.querySelectorAll('#clips video')],cap=document.getElementById('clip-cap'),ph=document.getElementById('vid-ph');
 CL.forEach((t,i)=>{const b=document.createElement('button');b.innerHTML=`<span class="n">${i+1}</span><div><b>${t[0]}</b><span>${t[1]}</span></div>`;b.onclick=e=>{e.stopPropagation();window.__deck.setStep(i)};ctl.appendChild(b)});
 clips.forEach(c=>c.addEventListener('error',()=>ph.style.display='flex'));
-H['s-video']={step(n){clips.forEach((c,i)=>{const on=i===n;c.classList.toggle('show',on);if(on){c.currentTime=0;c.play().catch(()=>{})}else c.pause()});[...ctl.children].forEach((b,i)=>b.classList.toggle('on',i===n));cap.textContent='Paciente ficticio · acelerado ×'+clips[n].dataset.x},leave(){clips.forEach(c=>c.pause())}};
+H['s-video']={step(n){clips.forEach((c,i)=>{const on=i===n;c.classList.toggle('show',on);if(on){c.currentTime=0;c.play().catch(()=>{})}else c.pause()});[...ctl.children].forEach((b,i)=>b.classList.toggle('on',i===n));cap.textContent='Paciente ficticio · acelerado ×'+clips[n].dataset.x;document.getElementById('clip-tit').innerHTML=(n+1)+' de 8 · '+CL[n][0]+' <em>· '+CL[n][1]+'</em>'},leave(){clips.forEach(c=>c.pause())}};
 
 /* ---------- pruebas ---------- */
 document.getElementById('d18').innerHTML='<i></i>'.repeat(18);document.getElementById('d9').innerHTML='<i></i>'.repeat(7)+'<i class="no"></i>'.repeat(2);
