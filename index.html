@@ -868,7 +868,7 @@ h2.t em{font-style:normal;color:var(--clinic)}
 </section>
 
 <section class="slide" id="s-arq" data-title="Arquitectura" data-sec="Propuesta" data-steps="0"
- data-notes="El recuadro punteado es el servidor de la clínica. Los 4 roles entran desde el navegador por una conexión cifrada al proxy inverso, Caddy, que reparte: las pantallas a la aplicación web, en Nuxt, y los datos y el audio a la API, en NestJS. La API es el centro: guarda la historia en PostgreSQL, usa Redis para la caché y los avisos en vivo, guarda el audio temporal cifrado en MinIO solo si la clínica lo conserva y pide al servicio local de IA que transcriba y seudonimice. Los catálogos CIE-10 y CNMB se cargan en la base al instalar. Lo único que sale es la petición al proveedor del modelo, con texto sin nombres. Con la flecha se sigue el recorrido; cada caja se puede pulsar.">
+ data-notes="El recuadro punteado es el servidor de la clínica. Los 4 roles entran desde el navegador, por una conexión cifrada, a la aplicación web, en Nuxt, que es lo que ven. La aplicación web se conecta con la API, en NestJS. La API es el centro: guarda la historia en PostgreSQL, usa Redis para la caché y los avisos en vivo, guarda el audio temporal cifrado en MinIO solo si la clínica lo conserva y pide al servicio local de IA que transcriba y seudonimice. Los catálogos CIE-10 y CNMB se cargan en la base al instalar. Lo único que sale es la petición al proveedor del modelo, con texto sin nombres. Con la flecha se sigue el recorrido; cada caja se puede pulsar.">
   <div class="kick"><b>03</b> Propuesta · arquitectura <span class="oe">OE2</span></div>
   <h2 class="t">Todo ocurre en el servidor de la clínica; solo sale <em>texto sin nombres</em></h2>
   <div class="stage">
@@ -1163,9 +1163,8 @@ H['s-modelos']={enter(){for(const n in B)B[n].forEach(([r,t])=>{r.setAttribute('
 /* ---------- arquitectura ---------- */
 const asv=document.querySelector('#arch svg');
 const N={
- nav:{x:8,y:150,w:214,h:186,t:['Personal','de la clínica'],s:['médico, enfermería,','recepción, administración'],tk:'ven la aplicación web',k:'c',i:'users',d:'Los <b>4 roles</b> entran desde el navegador, por una <b>conexión cifrada</b>. El médico y enfermería usan el asistente; recepción registra la autorización de grabar, y administración lo enciende por sede y revisa su calidad y su costo.'},
- proxy:{x:310,y:178,w:195,h:130,t:['Proxy inverso'],s:['cifrado y reparto'],tk:'Caddy',k:'c',i:'split',d:'Recibe todas las conexiones cifradas y las reparte: <b>las pantallas</b> a la aplicación web y <b>los datos y el audio</b> a la API.'},
- web:{x:590,y:30,w:235,h:112,t:['Aplicación web'],s:['las pantallas'],tk:'Nuxt 4 · Vue 3',k:'c',i:'browser',d:'Entrega las <b>pantallas</b>, que se descargan al navegador una sola vez y se ejecutan ahí. Desde el navegador, cada petición de datos y el audio van <b>por el proxy a la API</b>, sin volver a pasar por este contenedor.'},
+ nav:{x:8,y:150,w:214,h:186,t:['Personal','de la clínica'],s:['médico, enfermería,','recepción, administración'],tk:'en el navegador',k:'c',i:'users',d:'Los <b>4 roles</b> usan la aplicación web desde el navegador, por una <b>conexión cifrada</b>. El médico y enfermería usan el asistente; recepción registra la autorización de grabar, y administración lo enciende por sede y revisa su calidad y su costo.'},
+ web:{x:310,y:172,w:235,h:142,t:['Aplicación web'],s:['las pantallas','que usa el personal'],tk:'Nuxt 4 · Vue 3',k:'c',i:'browser',d:'El <b>frontend</b>: las pantallas que usa el personal. Se conecta con la <b>API</b>, el backend, para leer y guardar los datos. La conexión entra <b>cifrada</b> por un proxy inverso, Caddy.'},
  api:{x:590,y:172,w:235,h:142,t:['API'],s:['historia, asistente','y reglas'],tk:'NestJS 11 · TypeScript',k:'core',i:'chip',d:'El <b>centro</b> del sistema: la historia clínica, el módulo del asistente, las reglas que comprueban cada propuesta y el registro de llamadas. Es el <b>único contenedor</b> que habla con el proveedor del modelo.'},
  ia:{x:298,y:352,w:218,h:112,t:['Servicio local de IA'],s:['voz, quién habla, nombres'],tk:'FastAPI · whisper.cpp · ECAPA',k:'ai',i:'wave',d:'Transcribe, identifica quién habla y seudonimiza. Solo acepta conexiones <b>del mismo servidor</b>, no desde internet: el audio no sale.'},
  pg:{x:532,y:352,w:190,h:112,t:['Base de datos'],s:['historia y propuestas'],tk:'PostgreSQL · Prisma 7',k:'c',i:'db',d:'Guarda la <b>historia clínica</b>, las propuestas, las transcripciones, el registro de llamadas y los catálogos.'},
@@ -1173,7 +1172,7 @@ const N={
  minio:{x:944,y:352,w:200,h:112,t:['Almacén de objetos'],s:['audio temporal cifrado'],tk:'MinIO',k:'c',i:'lock',d:'Audio temporal <b>cifrado</b>, solo si la clínica lo conserva; se borra antes de 24 horas.'},
  prov:{x:1196,y:150,w:190,h:160,t:['Proveedor','del modelo'],s:['GPT; respaldo','Gemini y Sonnet'],k:'n',i:'cloud',d:'Fuera del servidor. Recibe <b>solo texto sin nombres</b> y devuelve propuestas. Si uno falla, la petición pasa al siguiente.'},
  cat:{x:1183,y:352,w:216,h:112,t:['Catálogos'],s:['CIE-10 de la OMS y CNMB'],tk:'se cargan al instalar',k:'n',i:'book',d:'Fuera del servidor. Los catálogos <b>CIE-10 de la OMS y CNMB</b> se cargan en la base de datos al instalar el sistema, y cada propuesta se comprueba contra esa copia.'}};
-const E={'nav-proxy':[[222,243],[310,243]],'proxy-web':[[505,212],[548,212],[548,86],[590,86]],'proxy-api':[[505,274],[590,274]],'web-api':[[707,142],[707,172]],
+const E={'nav-web':[[222,243],[310,243]],'web-api':[[545,243],[590,243]],
  'api-ia':[[707,314],[707,333],[407,333],[407,352]],'api-pg':[[707,314],[707,333],[627,333],[627,352]],'api-redis':[[707,314],[707,333],[833,333],[833,352]],'api-minio':[[707,314],[707,333],[1044,333],[1044,352]],'api-prov':[[825,230],[1196,230]],
  'cat-pg':[[1291,464],[1291,482],[627,482],[627,464]]};
 const STY={c:['var(--card)','var(--clinic)','var(--ink)','var(--muted)'],core:['var(--clinic)','var(--clinic)','#fff','#f1d6d8'],ai:['var(--signal-tint)','var(--signal)','var(--ink)','var(--muted)'],n:['var(--cloud-tint)','var(--cloud)','var(--cloud)','var(--muted)']};
@@ -1203,20 +1202,18 @@ function fly(edge,rev,label){let pts=E[edge].slice();if(rev)pts=pts.reverse();co
     const a=pts[i],b=pts[i+1],r=seg[i]?d/seg[i]:0,x=a[0]+(b[0]-a[0])*r,y=a[1]+(b[1]-a[1])*r;pkl.setAttribute('x',x);pkl.setAttribute('y',y+7);pkb.setAttribute('x',x-bw/2);pkb.setAttribute('y',y-15);if(p<1)anim=requestAnimationFrame(f)};
   anim=requestAnimationFrame(f)}
 const SC={consulta:[
-  ['proxy-web',0,'pantallas','web','El médico abre el sistema: el proxy pide <b>las pantallas</b> a la aplicación web.'],
-  ['nav-proxy',1,'pantallas','nav','Las pantallas llegan al navegador y <b>se ejecutan ahí</b>. Todo lo que el personal ve y pulsa es la aplicación web.'],
-  ['nav-proxy',0,'audio','nav','En esa pantalla, el médico pulsa <b>«Escuchar consulta»</b>: el audio viaja <b>cifrado</b> hasta el servidor.'],
-  ['proxy-api',0,'audio','api','El proxy entrega el audio <b>directo a la API</b>: la pantalla, que ya está en el navegador, es la que lo envía.'],
+  ['nav-web',0,'audio','web','El médico trabaja en la <b>aplicación web</b>. Pulsa <b>«Escuchar consulta»</b> y el audio viaja <b>cifrado</b> al servidor.'],
+  ['web-api',0,'audio','api','La aplicación web entrega el audio a la <b>API</b>.'],
   ['api-ia',0,'audio','ia','La API pide al <b>servicio local</b> que transcriba, marque quién habla y <b>quite los nombres</b>.'],
   ['api-ia',1,'texto','api','Vuelve el <b>texto sin nombres</b>. El audio nunca salió del servidor.'],
   ['api-prov',0,'texto','prov','Lo <b>único que sale</b> del servidor: texto sin nombres, hacia el proveedor del modelo.'],
   ['api-prov',1,'propuestas','api','Vuelven las propuestas. La API las <b>comprueba</b> con catálogos y alergias, y devuelve los nombres reales.'],
   ['api-redis',0,'aviso','redis','La API publica un <b>aviso en vivo</b>.'],
-  ['proxy-api',1,'aviso','proxy','El aviso viaja hacia la pantalla del médico…'],
-  ['nav-proxy',1,'propuestas','nav','…y la aplicación web, en el navegador, muestra las propuestas <b>sin recargar</b>. Todavía nada se ha guardado en la historia.']],
+  ['web-api',1,'propuestas','web','Las propuestas llegan a la aplicación web…'],
+  ['nav-web',1,'propuestas','nav','…y el médico las ve en su pantalla <b>sin recargar</b>. Todavía nada se ha guardado en la historia.']],
  firma:[
-  ['nav-proxy',0,'acepta','nav','En la pantalla, el médico <b>acepta, corrige o descarta</b> cada propuesta y firma.'],
-  ['proxy-api',0,'firma','api','La API comprueba la firma y los permisos.'],
+  ['nav-web',0,'acepta','web','En la aplicación web, el médico <b>acepta, corrige o descarta</b> cada propuesta y firma.'],
+  ['web-api',0,'firma','api','La API comprueba la firma y los permisos.'],
   ['api-pg',0,'historia','pg','Solo lo aceptado se <b>guarda en la historia</b> clínica.'],
   ['api-minio',0,'borrar','minio','Si la clínica conservó el audio temporal, está <b>cifrado</b> y se borra antes de 24 horas.']],
  sale:[['api-prov',0,'texto','prov','<b>Es todo lo que sale del servidor:</b> texto sin nombres. El audio, los nombres y la historia se quedan en la clínica.']]};
