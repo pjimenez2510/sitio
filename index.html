@@ -1163,31 +1163,31 @@ H['s-modelos']={enter(){for(const n in B)B[n].forEach(([r,t])=>{r.setAttribute('
 /* ---------- arquitectura ---------- */
 const asv=document.querySelector('#arch svg');
 const N={
- nav:{x:8,y:150,w:214,h:186,t:['Personal','de la clínica'],s:['médico, enfermería,','recepción, administración'],tk:'en el navegador',k:'c',i:'users',d:'Los <b>4 roles</b> usan la aplicación web desde el navegador, por una <b>conexión cifrada</b>. El médico y enfermería usan el asistente; recepción registra la autorización de grabar, y administración lo enciende por sede y revisa su calidad y su costo.'},
- web:{x:310,y:172,w:235,h:142,t:['Aplicación web'],s:['las pantallas','que usa el personal'],tk:'Nuxt 4 · Vue 3',k:'c',i:'browser',d:'El <b>frontend</b>: las pantallas que usa el personal. Se conecta con la <b>API</b>, el backend, para leer y guardar los datos. La conexión entra <b>cifrada</b> por un proxy inverso, Caddy.'},
- api:{x:590,y:172,w:235,h:142,t:['API'],s:['historia, asistente','y reglas'],tk:'NestJS 11 · TypeScript',k:'core',i:'chip',d:'El <b>centro</b> del sistema: la historia clínica, el módulo del asistente, las reglas que comprueban cada propuesta y el registro de llamadas. Es el <b>único contenedor</b> que habla con el proveedor del modelo.'},
- ia:{x:298,y:352,w:218,h:112,t:['Servicio local de IA'],s:['voz, quién habla, nombres'],tk:'FastAPI · whisper.cpp · ECAPA',k:'ai',i:'wave',d:'Transcribe, identifica quién habla y seudonimiza. Solo acepta conexiones <b>del mismo servidor</b>, no desde internet: el audio no sale.'},
- pg:{x:532,y:352,w:190,h:112,t:['Base de datos'],s:['historia y propuestas'],tk:'PostgreSQL · Prisma 7',k:'c',i:'db',d:'Guarda la <b>historia clínica</b>, las propuestas, las transcripciones, el registro de llamadas y los catálogos.'},
- redis:{x:738,y:352,w:190,h:112,t:['Caché y avisos'],s:['avisos en vivo'],tk:'Redis 8',k:'c',i:'bell',d:'Memoria caché, límites de peticiones y <b>avisos en vivo</b>: la pantalla se entera sola, sin recargar.'},
- minio:{x:944,y:352,w:200,h:112,t:['Almacén de objetos'],s:['audio temporal cifrado'],tk:'MinIO',k:'c',i:'lock',d:'Audio temporal <b>cifrado</b>, solo si la clínica lo conserva; se borra antes de 24 horas.'},
- prov:{x:1196,y:150,w:190,h:160,t:['Proveedor','del modelo'],s:['GPT; respaldo','Gemini y Sonnet'],k:'n',i:'cloud',d:'Fuera del servidor. Recibe <b>solo texto sin nombres</b> y devuelve propuestas. Si uno falla, la petición pasa al siguiente.'},
- cat:{x:1183,y:352,w:216,h:112,t:['Catálogos'],s:['CIE-10 de la OMS y CNMB'],tk:'se cargan al instalar',k:'n',i:'book',d:'Fuera del servidor. Los catálogos <b>CIE-10 de la OMS y CNMB</b> se cargan en la base de datos al instalar el sistema, y cada propuesta se comprueba contra esa copia.'}};
-const E={'nav-web':[[222,243],[310,243]],'web-api':[[545,243],[590,243]],
- 'api-ia':[[707,314],[707,333],[407,333],[407,352]],'api-pg':[[707,314],[707,333],[627,333],[627,352]],'api-redis':[[707,314],[707,333],[833,333],[833,352]],'api-minio':[[707,314],[707,333],[1044,333],[1044,352]],'api-prov':[[825,230],[1196,230]],
- 'cat-pg':[[1291,464],[1291,482],[627,482],[627,464]]};
+ nav:{x:8,y:84,w:214,h:204,t:['Personal','de la clínica'],s:['médico, enfermería,','recepción, administración'],tk:'en el navegador',k:'c',i:'users',d:'Los <b>4 roles</b> usan la aplicación web desde el navegador, por una <b>conexión cifrada</b>. El médico y enfermería usan el asistente; recepción registra la autorización de grabar, y administración lo enciende por sede y revisa su calidad y su costo.'},
+ web:{x:322,y:96,w:212,h:180,t:['Aplicación web'],s:['las pantallas','que usa el personal'],tk:'Nuxt 4 · Vue 3',k:'c',i:'browser',d:'El <b>frontend</b>: las pantallas que usa el personal. Se conecta con la <b>API</b>, el backend, para leer y guardar los datos. La conexión entra <b>cifrada</b> por un proxy inverso, Caddy.'},
+ api:{x:624,y:96,w:220,h:180,t:['API'],s:['historia, asistente','y reglas'],tk:'NestJS 11 · TypeScript',k:'core',i:'chip',d:'El <b>centro</b> del sistema: la historia clínica, el módulo del asistente, las reglas que comprueban cada propuesta y el registro de llamadas. Es el <b>único contenedor</b> que habla con el proveedor del modelo.'},
+ ia:{x:284,y:328,w:226,h:134,t:['Servicio local de IA'],s:['voz, quién habla, nombres'],tk:'FastAPI · whisper.cpp · ECAPA',k:'ai',i:'wave',d:'Transcribe, identifica quién habla y seudonimiza. Solo acepta conexiones <b>del mismo servidor</b>, no desde internet: el audio no sale.'},
+ pg:{x:522,y:328,w:196,h:134,t:['Base de datos'],s:['historia y propuestas'],tk:'PostgreSQL · Prisma 7',k:'c',i:'db',d:'Guarda la <b>historia clínica</b>, las propuestas, las transcripciones, el registro de llamadas y los catálogos.'},
+ redis:{x:730,y:328,w:196,h:134,t:['Caché y avisos'],s:['avisos en vivo'],tk:'Redis 8',k:'c',i:'bell',d:'Memoria caché, límites de peticiones y <b>avisos en vivo</b>: la pantalla se entera sola, sin recargar.'},
+ minio:{x:938,y:328,w:220,h:134,t:['Almacén de objetos'],s:['audio temporal cifrado'],tk:'MinIO',k:'c',i:'lock',d:'Audio temporal <b>cifrado</b>, solo si la clínica lo conserva; se borra antes de 24 horas.'},
+ prov:{x:1196,y:96,w:190,h:180,t:['Proveedor','del modelo'],s:['GPT; respaldo','Gemini y Sonnet'],k:'n',i:'cloud',d:'Fuera del servidor. Recibe <b>solo texto sin nombres</b> y devuelve propuestas. Si uno falla, la petición pasa al siguiente.'},
+ cat:{x:1183,y:328,w:216,h:134,t:['Catálogos'],s:['CIE-10 de la OMS y CNMB'],tk:'se cargan al instalar',k:'n',i:'book',d:'Fuera del servidor. Los catálogos <b>CIE-10 de la OMS y CNMB</b> se cargan en la base de datos al instalar el sistema, y cada propuesta se comprueba contra esa copia.'}};
+const E={'nav-web':[[222,186],[322,186]],'web-api':[[534,186],[624,186]],
+ 'api-ia':[[734,276],[734,302],[397,302],[397,328]],'api-pg':[[734,276],[734,302],[620,302],[620,328]],'api-redis':[[734,276],[734,302],[828,302],[828,328]],'api-minio':[[734,276],[734,302],[1048,302],[1048,328]],'api-prov':[[844,186],[1196,186]],
+ 'cat-pg':[[1291,462],[1291,482],[620,482],[620,462]]};
 const STY={c:['var(--card)','var(--clinic)','var(--ink)','var(--muted)'],core:['var(--clinic)','var(--clinic)','#fff','#f1d6d8'],ai:['var(--signal-tint)','var(--signal)','var(--ink)','var(--muted)'],n:['var(--cloud-tint)','var(--cloud)','var(--cloud)','var(--muted)']};
 el('rect',{x:270,y:10,width:900,height:490,rx:20,fill:'rgba(255,255,255,.55)',stroke:'var(--clinic)','stroke-width':2.5,'stroke-dasharray':'10 8'},asv);
 txt('SERVIDOR DE LA CLÍNICA',{x:292,y:42,'font-size':17,'font-weight':700,fill:'var(--clinic)','letter-spacing':'.12em','font-family':'Menlo, monospace'},asv);
-txt('FUERA DEL SERVIDOR',{x:1291,y:136,'font-size':16,'font-weight':700,fill:'var(--cloud)','text-anchor':'middle','letter-spacing':'.1em','font-family':'Menlo, monospace'},asv);
+txt('FUERA DEL SERVIDOR',{x:1291,y:80,'font-size':16,'font-weight':700,fill:'var(--cloud)','text-anchor':'middle','letter-spacing':'.1em','font-family':'Menlo, monospace'},asv);
 const EP={};for(const k in E)EP[k]=el('polyline',{points:E[k].map(p=>p.join(',')).join(' '),class:'ed'+(k==='api-prov'?' out':k==='cat-pg'?' cat':'')},asv);
-txt('solo texto sin nombres',{x:1003,y:202,'font-size':18,'font-weight':700,fill:'var(--cloud)','text-anchor':'middle'},asv);
-txt('cifrado',{x:265,y:286,'font-size':17,'font-weight':600,fill:'var(--clinic)','text-anchor':'middle','font-style':'italic',stroke:'#fbfaf7','stroke-width':6,'paint-order':'stroke','stroke-linejoin':'round'},asv);
+txt('solo texto sin nombres',{x:1020,y:160,'font-size':18,'font-weight':700,fill:'var(--cloud)','text-anchor':'middle'},asv);
+txt('cifrado',{x:265,y:226,'font-size':17,'font-weight':600,fill:'var(--clinic)','text-anchor':'middle','font-style':'italic',stroke:'#fbfaf7','stroke-width':6,'paint-order':'stroke','stroke-linejoin':'round'},asv);
 const NG={};
 for(const k in N){const n=N[k],s=STY[n.k];const g=el('g',{class:'nd'},asv);
   el('rect',{x:n.x,y:n.y,width:n.w,height:n.h,rx:14,fill:s[0],stroke:s[1],'stroke-width':2},g);
-  const lines=[...n.t.map(x=>[x,1]),...n.s.map(x=>[x,0]),...(n.tk?[[n.tk,2]]:[])];const tot=30+lines.reduce((a,l)=>a+(l[1]===1?22:l[1]===2?21:21),0);let y=n.y+(n.h-tot)/2;
-  el('use',{href:'#i-'+n.i,x:n.x+n.w/2-13,y:y,width:26,height:26,class:'ic',style:`color:${n.k==='core'?'#fff':s[1]}`},g);y+=30;
-  lines.forEach(([x,b])=>{y+=b===1?22:b===2?21:21;txt(x,b===2?{x:n.x+n.w/2,y:y-1,'text-anchor':'middle','font-size':14,'font-weight':600,fill:s[3]}:{x:n.x+n.w/2,y:y-3,'text-anchor':'middle','font-size':b?19:16,'font-weight':b?700:400,fill:b?s[2]:s[3]},g)});
+  const lines=[...n.t.map(x=>[x,1]),...n.s.map(x=>[x,0]),...(n.tk?[[n.tk,2]]:[])];const tot=34+lines.reduce((a,l)=>a+(l[1]===1?25:l[1]===2?24:23),0);let y=n.y+(n.h-tot)/2;
+  el('use',{href:'#i-'+n.i,x:n.x+n.w/2-15,y:y,width:30,height:30,class:'ic',style:`color:${n.k==='core'?'#fff':s[1]}`},g);y+=34;
+  lines.forEach(([x,b])=>{y+=b===1?25:b===2?24:23;txt(x,b===2?{x:n.x+n.w/2,y:y-1,'text-anchor':'middle','font-size':14.5,'font-weight':600,fill:s[3]}:{x:n.x+n.w/2,y:y-3,'text-anchor':'middle','font-size':b?(n.h>150?22:19):(k==='nav'?16.5:n.h>150?18:16),'font-weight':b?700:400,fill:b?s[2]:s[3]},g)});
   g.addEventListener('click',e=>{e.stopPropagation();clearHl();g.classList.add('hl');narr('i',`<b>${n.t.join(' ')}.</b> ${n.d}`)});NG[k]=g}
 const pk=el('circle',{r:12,fill:'var(--signal)',stroke:'#fff','stroke-width':3,opacity:0},asv);
 const pkb=el('rect',{height:30,rx:15,fill:'#8a5a0c',stroke:'#fff','stroke-width':2,opacity:0},asv);const pkl=el('text',{'font-size':19,'font-weight':700,fill:'#fff','text-anchor':'middle',opacity:0},asv);
@@ -1208,13 +1208,14 @@ const SC={consulta:[
   ['api-ia',1,'texto','api','Vuelve el <b>texto sin nombres</b>. El audio nunca salió del servidor.'],
   ['api-prov',0,'texto','prov','Lo <b>único que sale</b> del servidor: texto sin nombres, hacia el proveedor del modelo.'],
   ['api-prov',1,'propuestas','api','Vuelven las propuestas. La API las <b>comprueba</b> con catálogos y alergias, y devuelve los nombres reales.'],
+  ['api-pg',0,'propuestas','pg','La API guarda la transcripción y las propuestas en la <b>base de datos</b>, como propuestas pendientes: aún no son parte de la historia.'],
   ['api-redis',0,'aviso','redis','La API publica un <b>aviso en vivo</b>.'],
   ['web-api',1,'propuestas','web','Las propuestas llegan a la aplicación web…'],
-  ['nav-web',1,'propuestas','nav','…y el médico las ve en su pantalla <b>sin recargar</b>. Todavía nada se ha guardado en la historia.']],
+  ['nav-web',1,'propuestas','nav','…y el médico las ve en su pantalla <b>sin recargar</b>. Nada entra a la historia hasta que acepte y firme.']],
  firma:[
   ['nav-web',0,'acepta','web','En la aplicación web, el médico <b>acepta, corrige o descarta</b> cada propuesta y firma.'],
   ['web-api',0,'firma','api','La API comprueba la firma y los permisos.'],
-  ['api-pg',0,'historia','pg','Solo lo aceptado se <b>guarda en la historia</b> clínica.'],
+  ['api-pg',0,'historia','pg','Solo lo aceptado pasa a la <b>historia clínica</b>, en la base de datos.'],
   ['api-minio',0,'borrar','minio','Si la clínica conservó el audio temporal, está <b>cifrado</b> y se borra antes de 24 horas.']],
  sale:[['api-prov',0,'texto','prov','<b>Es todo lo que sale del servidor:</b> texto sin nombres. El audio, los nombres y la historia se quedan en la clínica.']]};
 let sc='consulta';const archSlide=document.getElementById('s-arq');
