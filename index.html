@@ -603,7 +603,7 @@ h2.t em{font-style:normal;color:var(--clinic)}
 </section>
 
 <!-- ======================= 1 INTRODUCCIÓN ======================= -->
-<section class="slide" id="s-problema" data-title="El problema" data-sec="Introducción" data-steps="3"
+<section class="slide" id="s-problema" data-title="El problema" data-sec="Introducción" data-steps="1"
  data-notes="CardioQuinindé es el caso que motiva el estudio: una clínica privada multiespecialidad de Quinindé, con 16 médicos y unas 512 citas al mes. Escribir la historia clínica quita tiempo al médico, y sus herramientas suelen ser difíciles de usar. En CardioQuinindé, la mayor parte de la historia queda sin estructurar: 8,5 millones de caracteres en 2025, solo 6,43 % de atenciones con código CIE-10 y 1,4 % de historias con la alergia en su campo. La nota de la izquierda es un ejemplo ficticio de cómo se ve.">
   <div class="kick"><b>01</b> Introducción · el problema</div>
   <h2 class="t">En CardioQuinindé, la mayor parte de la historia queda <em>sin estructurar</em></h2>
@@ -615,14 +615,14 @@ h2.t em{font-style:normal;color:var(--clinic)}
     </div>
     <div class="facts" style="flex:1">
       <div class="ro" data-step="1"><div class="v"><span data-count="8.5" data-dec="1">0</span><small>millones</small></div><div class="l">de caracteres escritos sin estructura en 2025</div></div>
-      <div class="ro" data-step="2"><div class="v"><span data-count="6.43" data-dec="2">0</span><small>%</small></div><div class="l">de las atenciones tienen un código CIE-10</div></div>
-      <div class="ro" data-step="3"><div class="v"><span data-count="1.4" data-dec="1">0</span><small>%</small></div><div class="l">de las historias tienen la alergia en su campo</div></div>
+      <div class="ro" data-step="1"><div class="v"><span data-count="6.43" data-dec="2">0</span><small>%</small></div><div class="l">de las atenciones tienen un código CIE-10</div></div>
+      <div class="ro" data-step="1"><div class="v"><span data-count="1.4" data-dec="1">0</span><small>%</small></div><div class="l">de las historias tienen la alergia en su campo</div></div>
       <div class="lbl" data-step="1" style="color:var(--faint)">Conteos agregados del sistema de la clínica</div>
     </div>
   </div>
 </section>
 
-<section class="slide" id="s-arbol" data-title="Causas y efectos" data-sec="Introducción" data-steps="4"
+<section class="slide" id="s-arbol" data-title="Causas y efectos" data-sec="Introducción" data-steps="1"
  data-notes="El problema central es que la mayor parte de la historia clínica de CardioQuinindé queda sin estructurar. Tiene 3 causas: escribir la historia quita tiempo al médico, las herramientas de registro suelen ser difíciles de usar y los asistentes de inteligencia artificial que podrían redactarla se han evaluado poco en español. Sus efectos se deducen de los conteos de la clínica: tiempo de consulta dedicado a escribir, registros incompletos y distintos entre médicos, datos que hay que buscar en el texto para la auditoría o la facturación, y alergias que pueden pasar inadvertidas. Si se mantiene, la clínica difícilmente podrá sumarse a la interoperabilidad de la Agenda de Transformación Digital de Salud. De ahí la pregunta de investigación.">
   <div class="kick"><b>01</b> Introducción · causas y efectos</div>
   <h2 class="t">La historia sin estructurar tiene <em>3 causas y 5 efectos</em></h2>
@@ -634,13 +634,13 @@ h2.t em{font-style:normal;color:var(--clinic)}
         <div class="tc"><svg class="ic"><use href="#i-browser"/></svg><div><b>Herramientas difíciles de usar</b></div></div>
         <div class="tc"><svg class="ic"><use href="#i-chip"/></svg><div><b>Asistentes de IA poco evaluados en español</b></div></div>
       </div>
-      <div class="tarr" data-step="2"><svg viewBox="0 0 34 20"><path d="M0 10h30M22 2l9 8-9 8" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></div>
-      <div class="tp" data-step="2">
+      <div class="tarr" data-step="1"><svg viewBox="0 0 34 20"><path d="M0 10h30M22 2l9 8-9 8" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></div>
+      <div class="tp" data-step="1">
         <div class="lbl">Problema · Clínica CardioQuinindé</div>
         <p style="margin-bottom:0">La mayor parte de la historia clínica queda sin estructurar</p>
       </div>
-      <div class="tarr" data-step="3"><svg viewBox="0 0 34 20"><path d="M0 10h30M22 2l9 8-9 8" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></div>
-      <div class="col ef" data-step="3">
+      <div class="tarr" data-step="1"><svg viewBox="0 0 34 20"><path d="M0 10h30M22 2l9 8-9 8" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></div>
+      <div class="col ef" data-step="1">
         <div class="lbl">Efectos en el trabajo diario</div>
         <div class="tc"><svg class="ic"><use href="#i-pulse"/></svg><div><b>Tiempo de consulta para escribir</b></div></div>
         <div class="tc"><svg class="ic"><use href="#i-doc"/></svg><div><b>Registros incompletos</b></div></div>
@@ -649,27 +649,27 @@ h2.t em{font-style:normal;color:var(--clinic)}
         <div class="tc"><svg class="ic"><use href="#i-split"/></svg><div><b>Sin interoperabilidad</b></div></div>
       </div>
     </div>
-    <div class="statement tree-st" data-step="4">¿De qué manera incide un sistema basado en inteligencia artificial en la usabilidad?</div>
+    <div class="statement tree-st" data-step="1">¿De qué manera incide un sistema basado en inteligencia artificial en la usabilidad?</div>
   </div>
 </section>
 
-<section class="slide" id="s-antecedentes" data-title="Antecedentes" data-sec="Introducción" data-steps="6"
+<section class="slide" id="s-antecedentes" data-title="Antecedentes" data-sec="Introducción" data-steps="1"
  data-notes="De la revisión sistemática, estas 5 fuentes son las que más influyeron en las decisiones del sistema. Lukac y colaboradores, en un ensayo aleatorizado con 238 médicos, vieron que un asistente redujo el tiempo por nota un 9,5 % y el otro no mostró diferencia: el ahorro realista ronda el 10 %. Renato y colaboradores, con 208 teleconsultas en español, lograron 72,5 % de exactitud con un sistema entrenado con habla local, frente a 39 % de un servicio comercial. Grolleau y colaboradores encontraron datos omitidos en el 25 % de los resúmenes y datos inventados en el 2 %. Purcaru y colaboradores codificaron diagnósticos con una medida F de 81,7 %, y el modelo generativo inventó diagnósticos. Franklin y colaboradores evaluaron asistentes con un marco de 3 dominios, que orientó la segunda encuesta. Ninguno de los estudios revisados se hizo en una clínica privada mediana con recursos limitados.">
   <div class="kick"><b>01</b> Introducción · antecedentes</div>
   <h2 class="t">5 estudios de la revisión <em>orientaron</em> las decisiones del sistema</h2>
   <div class="stage">
     <div class="srcs">
       <div class="src" data-step="1"><div class="lbl">Tiempo de documentación</div><div class="ref">Lukac et al., 2025</div><div class="v">−9,5 %</div><div class="f">de tiempo por nota</div><div class="ap"><span class="lbl">Aporte al sistema</span>Esperar un ahorro cercano al 10 %</div></div>
-      <div class="src" data-step="2"><div class="lbl">Voz en español</div><div class="ref">Renato et al., 2024</div><div class="v">72,5 %</div><div class="f">de exactitud con habla local</div><div class="ap"><span class="lbl">Aporte al sistema</span>Medir la voz con habla local</div></div>
-      <div class="src" data-step="3"><div class="lbl">Errores de la nota</div><div class="ref">Grolleau et al., 2026</div><div class="v">25 %</div><div class="f">de resúmenes con datos omitidos</div><div class="ap"><span class="lbl">Aporte al sistema</span>Al revisar, buscar lo que falta</div></div>
-      <div class="src" data-step="4"><div class="lbl">Codificación CIE-10</div><div class="ref">Purcaru et al., 2026</div><div class="v">81,7 %</div><div class="f">de medida F al codificar</div><div class="ap"><span class="lbl">Aporte al sistema</span>Comprobar cada código en el catálogo</div></div>
-      <div class="src" data-step="5"><div class="lbl">Instrumentos de usabilidad</div><div class="ref">Franklin et al., 2026</div><div class="v">3</div><div class="f">dominios para evaluar un asistente</div><div class="ap"><span class="lbl">Aporte al sistema</span>Orientó la segunda encuesta</div></div>
+      <div class="src" data-step="1"><div class="lbl">Voz en español</div><div class="ref">Renato et al., 2024</div><div class="v">72,5 %</div><div class="f">de exactitud con habla local</div><div class="ap"><span class="lbl">Aporte al sistema</span>Medir la voz con habla local</div></div>
+      <div class="src" data-step="1"><div class="lbl">Errores de la nota</div><div class="ref">Grolleau et al., 2026</div><div class="v">25 %</div><div class="f">de resúmenes con datos omitidos</div><div class="ap"><span class="lbl">Aporte al sistema</span>Al revisar, buscar lo que falta</div></div>
+      <div class="src" data-step="1"><div class="lbl">Codificación CIE-10</div><div class="ref">Purcaru et al., 2026</div><div class="v">81,7 %</div><div class="f">de medida F al codificar</div><div class="ap"><span class="lbl">Aporte al sistema</span>Comprobar cada código en el catálogo</div></div>
+      <div class="src" data-step="1"><div class="lbl">Instrumentos de usabilidad</div><div class="ref">Franklin et al., 2026</div><div class="v">3</div><div class="f">dominios para evaluar un asistente</div><div class="ap"><span class="lbl">Aporte al sistema</span>Orientó la segunda encuesta</div></div>
     </div>
-    <div class="statement" data-step="6" style="position:absolute;left:0;right:0;bottom:0;border-top:2px solid var(--clinic);padding-top:14px;color:var(--clinic)">Ninguno de los estudios revisados se hizo en una clínica privada mediana con recursos limitados.</div>
+    <div class="statement" data-step="1" style="position:absolute;left:0;right:0;bottom:0;border-top:2px solid var(--clinic);padding-top:14px;color:var(--clinic)">Ninguno de los estudios revisados se hizo en una clínica privada mediana con recursos limitados.</div>
   </div>
 </section>
 
-<section class="slide" id="s-objetivos" data-title="Objetivos" data-sec="Introducción" data-steps="4"
+<section class="slide" id="s-objetivos" data-title="Objetivos" data-sec="Introducción" data-steps="1"
  data-notes="El objetivo general busca incrementar la usabilidad con inteligencia artificial. Los 3 específicos siguen el orden del trabajo: identificar las técnicas, implementar el sistema y evaluar su usabilidad. La variable independiente es el uso de la inteligencia artificial y la dependiente, el nivel de usabilidad, que la norma ISO 9241-11 divide en eficacia, eficiencia y satisfacción.">
   <div class="kick"><b>01</b> Introducción · objetivos</div>
   <h2 class="t">Un objetivo general, alcanzado en <em>3 pasos</em></h2>
@@ -677,10 +677,10 @@ h2.t em{font-style:normal;color:var(--clinic)}
     <div class="og rise" style="--d:1"><div class="lbl">Objetivo general</div><p>Incrementar el nivel de usabilidad del sistema de gestión de atención médica en clínicas privadas multiespecialidad con el uso de la inteligencia artificial.</p></div>
     <div class="oes">
       <div class="oe-c" data-step="1"><div class="lbl">OE1</div><h3>Identificar</h3><p>las técnicas de inteligencia artificial pertinentes para la gestión de atención médica en clínicas privadas multiespecialidad.</p></div>
-      <div class="oe-c" data-step="2"><div class="lbl">OE2</div><h3>Implementar</h3><p>un sistema de gestión de atención médica para una clínica privada multiespecialidad basado en inteligencia artificial.</p></div>
-      <div class="oe-c" data-step="3"><div class="lbl">OE3</div><h3>Evaluar</h3><p>el nivel de usabilidad del sistema propuesto en el ámbito de la atención médica de la clínica privada multiespecialidad CardioQuinindé.</p></div>
+      <div class="oe-c" data-step="1"><div class="lbl">OE2</div><h3>Implementar</h3><p>un sistema de gestión de atención médica para una clínica privada multiespecialidad basado en inteligencia artificial.</p></div>
+      <div class="oe-c" data-step="1"><div class="lbl">OE3</div><h3>Evaluar</h3><p>el nivel de usabilidad del sistema propuesto en el ámbito de la atención médica de la clínica privada multiespecialidad CardioQuinindé.</p></div>
     </div>
-    <div class="dsn" data-step="4" style="grid-template-columns:1fr 1.5fr;margin-top:22px"><span><b>Variable independiente</b>Uso de la inteligencia artificial en la gestión de atención médica</span><span><b>Variable dependiente</b>Nivel de usabilidad, según ISO 9241-11: eficacia, eficiencia y satisfacción</span></div>
+    <div class="dsn" data-step="1" style="grid-template-columns:1fr 1.5fr;margin-top:22px"><span><b>Variable independiente</b>Uso de la inteligencia artificial en la gestión de atención médica</span><span><b>Variable dependiente</b>Nivel de usabilidad, según ISO 9241-11: eficacia, eficiencia y satisfacción</span></div>
   </div>
 </section>
 
@@ -733,7 +733,7 @@ h2.t em{font-style:normal;color:var(--clinic)}
   </div>
 </section>
 
-<section class="slide" id="s-analisis" data-title="Análisis y procesamiento" data-sec="Metodología" data-steps="2"
+<section class="slide" id="s-analisis" data-title="Análisis y procesamiento" data-sec="Metodología" data-steps="1"
  data-notes="Todo el análisis se calcula con un programa reproducible. El puntaje SUS va de 0 a 100. Los intervalos de confianza al 95 % usan Wilson y remuestreo. Las diferencias entre formas de uso se aceptan solo si cumplen 3 condiciones. La prueba de Wilcoxon se reporta de forma descriptiva. Los umbrales de aceptación se fijaron antes de medir.">
   <div class="kick"><b>02</b> Metodología · análisis</div>
   <h2 class="t">Los criterios de aceptación se fijaron <em>antes de medir</em></h2>
@@ -756,7 +756,7 @@ h2.t em{font-style:normal;color:var(--clinic)}
   </div>
 </section>
 
-<section class="slide" id="s-desarrollo" data-title="Metodología de desarrollo" data-sec="Metodología" data-steps="2"
+<section class="slide" id="s-desarrollo" data-title="Metodología de desarrollo" data-sec="Metodología" data-steps="1"
  data-notes="Se compararon Scrum, Kanban y Scrumban con una matriz de Pugh y una ponderada; Scrumban obtuvo 4,46 porque supera a Kanban en entregas incrementales con revisión. Primero se construyó el sistema base, un flujo del personal por entrega. Sobre él, el asistente se construyó en 8 iteraciones; cada una terminó con una entrega revisada que fijó la siguiente. Las mediciones se hicieron en las 2 últimas.">
   <div class="kick"><b>02</b> Metodología · desarrollo</div>
   <h2 class="t">Scrumban organizó la construcción en <em>8 iteraciones</em></h2>
@@ -779,10 +779,10 @@ h2.t em{font-style:normal;color:var(--clinic)}
       <div class="it" data-step="1"><div class="n">2</div><b>El asistente en la consulta</b><p>Escucha, nota, receta y exámenes</p></div>
       <div class="it" data-step="1"><div class="n">3</div><b>Desde la preparación</b><p>Signos dictados por enfermería</p></div>
       <div class="it" data-step="1"><div class="n">4</div><b>Completar las funciones</b><p>Hoja de indicaciones para el paciente</p></div>
-      <div class="it" data-step="2"><div class="n">5</div><b>Simplificar el uso</b><p>Un solo botón de escucha</p></div>
-      <div class="it" data-step="2"><div class="n">6</div><b>Privacidad y consistencia</b><p>Borrado de transcripciones</p></div>
-      <div class="it m" data-step="2"><div class="n">7</div><b>Transcripción final</b><p>Quién dijo cada palabra</p><span class="chip s">17 grabaciones</span></div>
-      <div class="it m" data-step="2"><div class="n">8</div><b>Medir y elegir</b><p>GPT como proveedor principal</p><span class="chip s">25 consultas</span></div>
+      <div class="it" data-step="1"><div class="n">5</div><b>Simplificar el uso</b><p>Un solo botón de escucha</p></div>
+      <div class="it" data-step="1"><div class="n">6</div><b>Privacidad y consistencia</b><p>Borrado de transcripciones</p></div>
+      <div class="it m" data-step="1"><div class="n">7</div><b>Transcripción final</b><p>Quién dijo cada palabra</p><span class="chip s">17 grabaciones</span></div>
+      <div class="it m" data-step="1"><div class="n">8</div><b>Medir y elegir</b><p>GPT como proveedor principal</p><span class="chip s">25 consultas</span></div>
     </div>
   </div>
 </section>
@@ -822,7 +822,7 @@ h2.t em{font-style:normal;color:var(--clinic)}
   </div>
 </section>
 
-<section class="slide" id="s-cadena" data-title="Tareas encadenadas" data-sec="Propuesta" data-steps="3"
+<section class="slide" id="s-cadena" data-title="Tareas encadenadas" data-sec="Propuesta" data-steps="1"
  data-notes="La alternativa medida fue una sola instrucción que pide todo de una vez, y nada comprueba lo que responde. Las tareas encadenadas dividen el trabajo en llamadas pequeñas, una tarea cada una; entre una y otra, el código comprueba. Primero la nota, que el médico acepta o corrige; de ella salen los diagnósticos, uno por problema y en paralelo, validados en el catálogo de la OMS; la receta, buscada en el CNMB y comparada con las alergias; y los exámenes, del catálogo de la clínica. Los antecedentes y alergias se leen de la conversación. Las notas con algún dato inventado bajaron de 44 a 4 % con Gemini y de 16 a 0 % con GPT. Desventaja: un error de la nota pasa a las siguientes, por eso el médico revisa primero la nota.">
   <div class="kick"><b>03</b> Propuesta · forma de uso del modelo <span class="oe">OE1</span></div>
   <h2 class="t">Dividir el trabajo en tareas <em>comprobadas</em> reduce los datos inventados</h2>
@@ -846,7 +846,7 @@ h2.t em{font-style:normal;color:var(--clinic)}
         <div class="res"><div><div class="lbl">Gemini · notas con datos inventados</div><div class="v">4 %</div></div><div><div class="lbl">GPT · notas con datos inventados</div><div class="v">0 %</div></div></div>
       </div>
     </div>
-    <div data-step="3" style="position:absolute;left:0;right:0;bottom:8px;text-align:center;color:var(--muted);font-size:21px"><b style="color:var(--ink)">Desventaja:</b> un error de la nota pasa a las tareas siguientes.</div>
+    <div data-step="1" style="position:absolute;left:0;right:0;bottom:8px;text-align:center;color:var(--muted);font-size:21px"><b style="color:var(--ink)">Desventaja:</b> un error de la nota pasa a las tareas siguientes.</div>
   </div>
 </section>
 
@@ -960,20 +960,20 @@ h2.t em{font-style:normal;color:var(--clinic)}
   </div>
 </section>
 
-<section class="slide" id="s-oe3a" data-title="Resultados OE3: eficacia y eficiencia" data-sec="Resultados" data-steps="2"
+<section class="slide" id="s-oe3a" data-title="Resultados OE3: eficacia y eficiencia" data-sec="Resultados" data-steps="1"
  data-notes="Cada medición frente a su umbral, fijado antes de medir; la zona verde es lo aceptable. Ninguna consulta simulada tuvo errores graves. Entre el 12 y el 20 % de las notas tuvo algún error, bajo el 30 %. La nota se propuso en 5,4 a 6,1 s en 9 de cada 10 casos, bajo los 15 s. Diagnósticos y receta con GPT tardaron 7,5 a 9,1 s, sobre los 5 s: queda por mejorar. La voz falla en el 7,8 % de las palabras, sobre todo en fármacos, y de 30 signos mencionados se propusieron 28 con su valor y ninguno equivocado.">
   <div class="kick"><b>04</b> Resultados · eficacia y eficiencia <span class="oe">OE3</span></div>
   <h2 class="t">Ninguna consulta simulada tuvo <em>errores graves</em></h2>
   <div class="stage">
     <div class="bul" id="bul"></div>
-    <div data-step="2" style="display:flex;gap:90px;margin-top:44px;border-top:2px solid var(--ink);padding-top:22px">
+    <div data-step="1" style="display:flex;gap:90px;margin-top:44px;border-top:2px solid var(--ink);padding-top:22px">
       <div class="ro"><div class="v">7,8<small>%</small></div><div class="l">de error por palabra en el reconocimiento de voz, con 17 grabaciones</div></div>
       <div class="ro"><div class="v">28 / 30</div><div class="l">signos vitales mencionados, propuestos con su valor; ninguno equivocado</div></div>
     </div>
   </div>
 </section>
 
-<section class="slide" id="s-oe3b" data-title="Resultados OE3: usabilidad" data-sec="Resultados" data-steps="3"
+<section class="slide" id="s-oe3b" data-title="Resultados OE3: usabilidad" data-sec="Resultados" data-steps="1"
  data-notes="La escala de usabilidad del sistema va de 0 a 100. Los 6 expertos dieron en promedio 65,8 puntos a la herramienta que utilizan actualmente, con puntajes entre 55 y 80, y 95 al sistema, entre 90 y 100. La línea ámbar es 68, el promedio de referencia de la escala. La usabilidad percibida se incrementó en 29,2 puntos y los 6 puntuaron más alto el sistema; Wilcoxon dio p = 0,031, reportado de forma descriptiva. La utilidad de lo que propuso el sistema fue 4,76 sobre 5.">
   <div class="kick"><b>04</b> Resultados · usabilidad percibida <span class="oe">OE3</span></div>
   <h2 class="t">La usabilidad percibida se incrementó en <em>29,2 puntos</em></h2>
@@ -987,29 +987,29 @@ h2.t em{font-style:normal;color:var(--clinic)}
     </div>
     <div class="kv" style="width:330px;padding-top:30px">
       <div class="ro" data-step="1"><div class="v">10 a 45</div><div class="l">puntos de incremento de cada experto</div></div>
-      <div class="ro" data-step="2"><div class="v">6 de 6</div><div class="l">expertos puntuaron más alto el sistema · Wilcoxon p = 0,031, descriptivo</div></div>
-      <div class="ro" data-step="3"><div class="v">4,76<small>/ 5</small></div><div class="l">utilidad de lo que propuso el sistema</div></div>
+      <div class="ro" data-step="1"><div class="v">6 de 6</div><div class="l">expertos puntuaron más alto el sistema · Wilcoxon p = 0,031, descriptivo</div></div>
+      <div class="ro" data-step="1"><div class="v">4,76<small>/ 5</small></div><div class="l">utilidad de lo que propuso el sistema</div></div>
     </div>
   </div>
 </section>
 
 <!-- ======================= 5 CIERRE ======================= -->
-<section class="slide" id="s-conclusiones" data-title="Conclusiones" data-sec="Cierre" data-steps="4"
+<section class="slide" id="s-conclusiones" data-title="Conclusiones" data-sec="Cierre" data-steps="1"
  data-notes="La usabilidad percibida se incrementó en 29,2 puntos y el objetivo general se cumplió en cuanto a la usabilidad percibida. Una conclusión por objetivo. La siguiente etapa es una evaluación longitudinal del funcionamiento real.">
   <div class="kick"><b>05</b> Cierre · conclusiones</div>
   <h2 class="t">El objetivo general se cumplió <em>en cuanto a la usabilidad percibida</em></h2>
   <div class="stage">
     <div class="concl">
       <div class="c" data-step="1"><div class="lbl">OE1 · Identificar</div><p>Las técnicas pertinentes se identificaron con la revisión y se eligieron con matrices de decisión y mediciones propias.</p></div>
-      <div class="c" data-step="2"><div class="lbl">OE2 · Implementar</div><p>El sistema quedó implementado y verificado con pruebas automáticas, listo para usarse con pacientes ficticios.</p></div>
-      <div class="c" data-step="3"><div class="lbl">OE3 · Evaluar</div><p>El asistente alcanzó los valores fijados antes de medir, salvo el tiempo de los diagnósticos y la receta.</p></div>
+      <div class="c" data-step="1"><div class="lbl">OE2 · Implementar</div><p>El sistema quedó implementado y verificado con pruebas automáticas, listo para usarse con pacientes ficticios.</p></div>
+      <div class="c" data-step="1"><div class="lbl">OE3 · Evaluar</div><p>El asistente alcanzó los valores fijados antes de medir, salvo el tiempo de los diagnósticos y la receta.</p></div>
     </div>
-    <div class="lbl" data-step="4" style="margin-top:30px">Los resultados se leen con 3 limitaciones</div>
-    <div class="dsn" data-step="4" style="grid-template-columns:repeat(3,1fr);margin-top:10px"><span>La encuesta no separa cuánto del incremento se debe al asistente</span><span>Las 25 consultas y parte de las grabaciones sirvieron también para desarrollar el sistema</span><span>Los médicos valoraron una demostración y no el uso en sus consultas</span></div>
+    <div class="lbl" data-step="1" style="margin-top:30px">Los resultados se leen con 3 limitaciones</div>
+    <div class="dsn" data-step="1" style="grid-template-columns:repeat(3,1fr);margin-top:10px"><span>La encuesta no separa cuánto del incremento se debe al asistente</span><span>Las 25 consultas y parte de las grabaciones sirvieron también para desarrollar el sistema</span><span>Los médicos valoraron una demostración y no el uso en sus consultas</span></div>
   </div>
 </section>
 
-<section class="slide" id="s-recomendaciones" data-title="Recomendaciones" data-sec="Cierre" data-steps="3"
+<section class="slide" id="s-recomendaciones" data-title="Recomendaciones" data-sec="Cierre" data-steps="1"
  data-notes="Antes de pacientes reales, 4 pasos legales y técnicos. Después: una evaluación longitudinal del funcionamiento real en clínicas privadas multiespecialidad, con más médicos y clínicas; repetir la medición con más consultas reales seudonimizadas; y acortar los tiempos que superan los 5 s. Futuros trabajos: la voz clínica en el español del Ecuador, la seudonimización de nombres en texto clínico y la adopción por los médicos.">
   <div class="kick"><b>05</b> Cierre · recomendaciones</div>
   <h2 class="t">Los siguientes pasos <em>hacia el funcionamiento real</em></h2>
@@ -1017,8 +1017,8 @@ h2.t em{font-style:normal;color:var(--clinic)}
     <div class="road">
       <div class="rd first rise" style="--d:1"><div class="dot"><svg class="ic"><use href="#i-lock"/></svg></div><div class="lbl">Antes de pacientes reales</div><h3>Protección de los datos</h3><p>Acuerdo con el proveedor, evaluación de impacto y aval de un comité de ética.</p></div>
       <div class="rd" data-step="1"><div class="dot"><svg class="ic"><use href="#i-users"/></svg></div><div class="lbl">Evaluación longitudinal</div><h3>Funcionamiento real, con más médicos y clínicas</h3><p>Varias semanas, midiendo el tiempo de registro.</p></div>
-      <div class="rd" data-step="2"><div class="dot"><svg class="ic"><use href="#i-loop"/></svg></div><div class="lbl">Nueva medición</div><h3>Más consultas reales</h3><p>Seudonimizadas y revisadas por un médico.</p></div>
-      <div class="rd" data-step="3"><div class="dot"><svg class="ic"><use href="#i-bolt"/></svg></div><div class="lbl">Rendimiento</div><h3>Diagnósticos y receta en 5 s</h3><p>Un modelo más rápido para esas llamadas.</p></div>
+      <div class="rd" data-step="1"><div class="dot"><svg class="ic"><use href="#i-loop"/></svg></div><div class="lbl">Nueva medición</div><h3>Más consultas reales</h3><p>Seudonimizadas y revisadas por un médico.</p></div>
+      <div class="rd" data-step="1"><div class="dot"><svg class="ic"><use href="#i-bolt"/></svg></div><div class="lbl">Rendimiento</div><h3>Diagnósticos y receta en 5 s</h3><p>Un modelo más rápido para esas llamadas.</p></div>
     </div>
   </div>
 </section>
