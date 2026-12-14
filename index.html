@@ -760,13 +760,12 @@ table.tb{width:100%;border-collapse:collapse;font-size:25px}
       <dt>Población</dt><dd>Médicos de consulta externa en clínicas privadas multiespecialidad</dd>
       <dt>Muestreo</dt><dd>Intencional, por criterio de experto</dd>
       <dt>Encuestas</dt><dd>Revisadas por 2 expertos: un docente y un médico</dd>
-      <dt>Evaluación</dt><dd>Demostración por videollamada con pacientes ficticios</dd>
     </dl>
   </div>
 </section>
 
 <section class="slide" id="s-analisis" data-title="Análisis y procesamiento" data-sec="Metodología" data-steps="0"
- data-notes="Se hicieron 2 mediciones, cada una con su criterio fijado antes de medir. El asistente se midió contra 4 umbrales, con intervalos de confianza al 95 % por Wilson y remuestreo. La usabilidad percibida se midió con la escala SUS, de 0 a 100, antes y después de la demostración; la referencia de la escala es 68 y la prueba de Wilcoxon se reporta de forma descriptiva. Todo el análisis se calcula con un programa reproducible.">
+ data-notes="Se hicieron 2 mediciones, cada una con su criterio fijado antes de medir. El asistente se midió contra 4 umbrales. La usabilidad percibida se midió con la escala SUS, de 0 a 100, antes y después de la demostración; la referencia de la escala es 68. Todo el análisis se calcula con un programa reproducible.">
   <div class="kick"><b>02</b> Metodología · análisis</div>
   <h2 class="t">2 mediciones, con criterios fijados <em>antes de medir</em></h2>
   <div class="stage">
@@ -779,11 +778,10 @@ table.tb{width:100%;border-collapse:collapse;font-size:25px}
           <div class="t"><div class="v">≤ 15<small> s</small></div><p>para proponer la nota</p></div>
           <div class="t"><div class="v">≤ 5<small> s</small></div><p>para las demás propuestas</p></div>
         </div>
-        <ul><li>Intervalos de confianza al 95 %, con Wilson y remuestreo</li></ul>
       </div>
       <div class="pan rise" style="--d:2"><div class="lbl">2 · La usabilidad percibida</div><h3>Se compara el puntaje de antes con el de después</h3>
         <div class="ro"><div class="v">SUS</div><div class="l">escala de usabilidad del sistema, de 0 a 100</div></div>
-        <ul><li>Media y mediana de los 6 puntajes</li><li>68 es el promedio de referencia de la escala</li><li>Wilcoxon con 6 pares, reportado de forma descriptiva</li></ul>
+        <ul><li>Media y mediana de los 6 puntajes</li><li>68 es el promedio de referencia de la escala</li></ul>
       </div>
     </div>
   </div>
@@ -954,32 +952,8 @@ table.tb{width:100%;border-collapse:collapse;font-size:25px}
   </div>
 </section>
 
-<section class="slide" id="s-pruebas" data-title="Pruebas" data-sec="OE2 · Sistema" data-steps="0"
- data-notes="Todas las pruebas se aprobaron en la última ejecución: 2 277 unitarias del módulo del asistente, 2 388 del servicio local de IA, 3 875 de integración de la API y 375 de caja negra desde la pantalla con Playwright. En total, 8 915. La barra está a escala. Los 18 requerimientos funcionales del asistente y 7 de los 9 no funcionales tienen una prueba automática.">
-  <div class="kick"><b>04</b> Objetivo 2 · pruebas</div>
-  <h2 class="t"><em>8 915</em> pruebas automáticas, todas aprobadas</h2>
-  <div class="stage">
-    <div class="stack" id="stack">
-      <div data-v="2277" style="background:var(--clinic)">2 277</div>
-      <div data-v="2388" style="background:var(--clinic-2)">2 388</div>
-      <div data-v="3875" style="background:var(--ink)">3 875</div>
-      <div data-v="375" style="background:var(--signal)"></div>
-    </div>
-    <div class="legend4">
-      <div><i style="background:var(--clinic)"></i>unitarias del módulo del asistente</div>
-      <div><i style="background:var(--clinic-2)"></i>unitarias del servicio local de IA</div>
-      <div><i style="background:var(--ink)"></i>de integración de la API</div>
-      <div><i style="background:var(--signal)"></i><span><b style="color:var(--ink)">375</b> de caja negra desde la pantalla, con Playwright</span></div>
-    </div>
-    <div class="reqs" data-step="0">
-      <div class="req"><div class="ro"><div class="v">18 / 18</div><div class="l">requerimientos funcionales con prueba automática</div></div><div class="dots10" id="d18"></div></div>
-      <div class="req"><div class="ro"><div class="v">7 / 9</div><div class="l">requerimientos no funcionales con prueba automática</div></div><div class="dots10" id="d9"></div></div>
-    </div>
-  </div>
-</section>
-
 <section class="slide" id="s-oe3a" data-title="Resultados OE3: eficacia y eficiencia" data-sec="OE3 · Usabilidad" data-steps="0"
- data-notes="Cada medición frente a su umbral, fijado antes de medir; la zona verde es lo aceptable. Ninguna consulta simulada tuvo errores graves. Entre el 12 y el 20 % de las notas tuvo algún error, bajo el 30 %. La nota se propuso en 5,4 a 6,1 s en 9 de cada 10 casos, bajo los 15 s. Diagnósticos y receta con GPT tardaron 7,5 a 9,1 s, sobre los 5 s: queda por mejorar. La voz falla en el 7,8 % de las palabras, sobre todo en fármacos, y de 30 signos mencionados se propusieron 28 con su valor y ninguno equivocado.">
+ data-notes="Cada medición frente a su umbral, fijado antes de medir; la zona verde es lo aceptable. Ninguna consulta simulada tuvo errores graves. Los resultados son del modelo principal, GPT. El 12 % de las notas tuvo algún error, bajo el 30 %. La nota se propuso en 5,4 s o menos en 9 de cada 10 casos, bajo los 15 s. La receta y los diagnósticos tardaron 7,5 y 9,1 s, sobre los 5 s: queda por mejorar. La voz falla en el 7,8 % de las palabras, sobre todo en fármacos, y de 30 signos mencionados se propusieron 28 con su valor y ninguno equivocado.">
   <div class="kick"><b>05</b> Objetivo 3 · eficacia y eficiencia</div>
   <h2 class="t">Ninguna consulta simulada tuvo <em>errores graves</em></h2>
   <div class="stage">
@@ -992,7 +966,7 @@ table.tb{width:100%;border-collapse:collapse;font-size:25px}
 </section>
 
 <section class="slide" id="s-oe3b" data-title="Resultados OE3: usabilidad" data-sec="OE3 · Usabilidad" data-steps="0"
- data-notes="La escala de usabilidad del sistema va de 0 a 100. Los 6 expertos dieron en promedio 65,8 puntos a la herramienta que utilizan actualmente, con puntajes entre 55 y 80, y 95 al sistema, entre 90 y 100. La línea ámbar es 68, el promedio de referencia de la escala. La usabilidad percibida se incrementó en 29,2 puntos y los 6 puntuaron más alto el sistema; Wilcoxon dio p = 0,031, reportado de forma descriptiva. La utilidad de lo que propuso el sistema fue 4,76 sobre 5.">
+ data-notes="La escala de usabilidad del sistema va de 0 a 100. Los 6 expertos dieron en promedio 65,8 puntos a la herramienta que utilizan actualmente, con puntajes entre 55 y 80, y 95 al sistema, entre 90 y 100. La línea ámbar es 68, el promedio de referencia de la escala. La usabilidad percibida se incrementó en 29,2 puntos y los 6 puntuaron más alto el sistema. La utilidad de lo que propuso el sistema fue 4,76 sobre 5.">
   <div class="kick"><b>05</b> Objetivo 3 · usabilidad percibida</div>
   <h2 class="t">La usabilidad percibida se incrementó en <em>29,2 puntos</em></h2>
   <div class="stage" style="display:flex;gap:50px">
@@ -1005,7 +979,7 @@ table.tb{width:100%;border-collapse:collapse;font-size:25px}
     </div>
     <div class="kv" style="width:330px;padding-top:30px">
       <div class="ro" data-step="0"><div class="v">10 a 45</div><div class="l">puntos de incremento de cada experto</div></div>
-      <div class="ro" data-step="0"><div class="v">6 de 6</div><div class="l">expertos puntuaron más alto el sistema · Wilcoxon p = 0,031, descriptivo</div></div>
+      <div class="ro" data-step="0"><div class="v">6 de 6</div><div class="l">expertos puntuaron más alto el sistema</div></div>
       <div class="ro" data-step="0"><div class="v">4,76<small>/ 5</small></div><div class="l">utilidad de lo que propuso el sistema</div></div>
     </div>
   </div>
@@ -1249,8 +1223,6 @@ CL.forEach((t,i)=>{const b=document.createElement('button');b.innerHTML=`<span c
 H['s-video']={step(n){clips.forEach((c,i)=>c.classList.toggle('show',i===n));[...ctl.children].forEach((b,i)=>b.classList.toggle('on',i===n));document.getElementById('clip-tit').innerHTML=(n+1)+' de 4 · '+CL[n][0]+' <em>· '+CL[n][1]+'</em>'}};
 
 /* ---------- pruebas ---------- */
-document.getElementById('d18').innerHTML='<i></i>'.repeat(18);document.getElementById('d9').innerHTML='<i></i>'.repeat(7)+'<i class="no"></i>'.repeat(2);
-H['s-pruebas']={enter(){const ds=document.querySelectorAll('#stack div');ds.forEach(d=>{d.style.transition='none';d.style.flexGrow=0});void deck.offsetWidth;setTimeout(()=>ds.forEach(d=>{d.style.transition='';d.style.flexGrow=d.dataset.v}),200)}};
 
 /* ---------- OE2: órbita ---------- */
 (function(){const sv=document.getElementById('orbit');const cx=380,cy=270,R=200;
@@ -1270,10 +1242,10 @@ H['s-pruebas']={enter(){const ds=document.querySelectorAll('#stack div');ds.forE
 
 /* ---------- OE3: frente a sus umbrales ---------- */
 const BU=[
- ['Consultas con error grave','25 consultas · 3 modelos',10,[0,0],5,'≤ 5 %','0 %',1],
- ['Notas con algún error','tareas encadenadas · 3 modelos',50,[12,20],30,'≤ 30 %','12–20 %',1],
- ['Tiempo para proponer la nota','9 de cada 10 casos · 3 modelos',20,[5.4,6.1],15,'≤ 15 s','5,4–6,1 s',1],
- ['Diagnósticos y receta','con GPT · 9 de cada 10 casos',20,[7.5,9.1],5,'≤ 5 s','7,5–9,1 s',0]];
+ ['Consultas con error grave','25 consultas simuladas',10,[0,0],5,'≤ 5 %','0 %',1],
+ ['Notas con algún error','3 de 25 notas',50,[0,12],30,'≤ 30 %','12 %',1],
+ ['Tiempo para proponer la nota','9 de cada 10 casos',20,[0,5.4],15,'≤ 15 s','5,4 s',1],
+ ['Diagnósticos y receta','9 de cada 10 casos',20,[7.5,9.1],5,'≤ 5 s','7,5 y 9,1 s',0]];
 const bul=document.getElementById('bul');
 bul.innerHTML=BU.map((b,i)=>`<div class="bu ${b[7]?'pass':'fail'}" ><div class="name">${b[0]}<span>${b[1]}</span></div><div class="scale"><div class="okz" style="width:${b[4]/b[2]*100}%"></div><div class="rng" data-l="${b[3][0]/b[2]*100}" data-w="${Math.max(1.2,(b[3][1]-b[3][0])/b[2]*100)}"></div><div class="lim" style="left:${b[4]/b[2]*100}%"><span>${b[5]}</span></div></div><div class="res">${b[6]} ${ic(b[7]?'check':'x')}</div></div>`).join('');
 H['s-oe3a']={enter(){const r=bul.querySelectorAll('.rng');r.forEach(x=>{x.style.transition='none';x.style.left='0';x.style.width='0'});void deck.offsetWidth;setTimeout(()=>r.forEach(x=>{x.style.transition='';x.style.left=x.dataset.l+'%';x.style.width=x.dataset.w+'%'}),250)}};
